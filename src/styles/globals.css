@@ -1,0 +1,640 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* ========================================
+   DESIGN TOKENS - Super Racha
+   ======================================== */
+
+:root {
+    /* ----- Colors ----- */
+    --color-primary: #4ECDC4;
+    --color-primary-dark: #44a08d;
+    --color-primary-glow: #7fffd4;
+    --color-accent: #E94560;
+    --color-accent-light: #ff6b8a;
+    --color-accent-glow: #ff69b4;
+    
+    --color-background-start: #1a1a2e;
+    --color-background-mid: #16213e;
+    --color-background-end: #0f3460;
+    
+    --color-surface: rgba(255, 255, 255, 0.08);
+    --color-surface-hover: rgba(255, 255, 255, 0.12);
+    --color-border: rgba(255, 255, 255, 0.1);
+    --color-border-hover: rgba(78, 205, 196, 0.4);
+    
+    --color-text: #ffffff;
+    --color-text-muted: rgba(255, 255, 255, 0.7);
+    --color-text-dim: rgba(255, 255, 255, 0.4);
+    
+    /* ----- Gradients ----- */
+    --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    --gradient-background: linear-gradient(135deg, var(--color-background-start) 0%, var(--color-background-mid) 50%, var(--color-background-end) 100%);
+    --gradient-title: linear-gradient(135deg, #ffffff 0%, var(--color-primary) 100%);
+    --gradient-title-accent: linear-gradient(135deg, #ffffff 0%, var(--color-accent) 50%, var(--color-primary) 100%);
+    --gradient-loading-bar: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark), var(--color-primary));
+    --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+    --gradient-card-border: linear-gradient(90deg, var(--color-accent), var(--color-primary));
+    
+    /* Neon gradients for title animation */
+    --gradient-neon-1: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0, #ff0080);
+    --gradient-neon-2: linear-gradient(90deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+    --gradient-neon-3: linear-gradient(90deg, #7fffd4, #ff69b4, #ffd700, #7fffd4);
+    
+    /* ----- Typography ----- */
+    --font-display: 'Fredoka', sans-serif;
+    --font-body: 'Nunito', sans-serif;
+    
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-base: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 20px;
+    --font-size-2xl: 22px;
+    --font-size-3xl: 28px;
+    --font-size-4xl: 36px;
+    --font-size-5xl: 42px;
+    --font-size-6xl: 48px;
+    --font-size-7xl: 56px;
+    --font-size-8xl: 72px;
+    
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    
+    /* ----- Spacing ----- */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 30px;
+    --spacing-2xl: 40px;
+    --spacing-3xl: 50px;
+    
+    /* ----- Border Radius ----- */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 20px;
+    --radius-xl: 24px;
+    --radius-pill: 50px;
+    
+    /* ----- Shadows ----- */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 15px rgba(78, 205, 196, 0.3);
+    --shadow-lg: 0 10px 30px rgba(78, 205, 196, 0.3);
+    --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.3);
+    
+    /* ----- Transitions ----- */
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* ----- Layout ----- */
+    --max-width: 800px;
+    --loading-bar-width: 280px;
+    --loading-bar-height: 12px;
+    --input-width: 280px;
+    --button-padding-y: 16px;
+    --button-padding-x: 48px;
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    background: var(--gradient-background);
+    color: var(--color-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(233, 69, 96, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(78, 205, 196, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 193, 7, 0.05) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* App container */
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+}
+
+/* Typography */
+h1, h2, h3, .title {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* ========================================
+   BUTTON
+   ======================================== */
+
+.button {
+    padding: var(--button-padding-y) var(--button-padding-x);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-body);
+    border: none;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.button:hover::before {
+    left: 100%;
+}
+
+.button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+.button:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-primary {
+    background: var(--gradient-primary);
+    color: var(--color-background-start);
+    box-shadow: var(--shadow-md);
+}
+
+.button-secondary {
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.3);
+    color: var(--color-text);
+}
+
+.button-secondary:hover {
+    background: var(--color-surface-hover);
+    border-color: rgba(255,255,255,0.5);
+}
+
+/* ========================================
+   LOADING SCREEN
+   ======================================== */
+
+.loading {
+    text-align: center;
+}
+
+.loading-logo {
+    font-size: var(--font-size-6xl);
+    margin-bottom: var(--spacing-md);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+.loading h1, .loading-title {
+    font-size: var(--font-size-7xl);
+    margin: 0 0 var(--spacing-xl);
+    background: var(--gradient-neon-3);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titleNeon 4s linear infinite;
+    position: relative;
+}
+
+.loading h1::before, .loading-title::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-neon-3);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titleNeon 4s linear infinite;
+    filter: blur(15px);
+    opacity: 0.6;
+    z-index: -1;
+}
+
+.loading-bar {
+    width: var(--loading-bar-width);
+    height: var(--loading-bar-height);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin: 0 auto var(--spacing-lg);
+    box-shadow: inset var(--shadow-sm);
+}
+
+.loading-bar-fill {
+    height: 100%;
+    background: var(--gradient-loading-bar);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+    border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.loading-text {
+    font-size: var(--font-size-sm);
+    opacity: 0.7;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ========================================
+   HOME
+   ======================================== */
+
+.home {
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.home .title {
+    font-size: var(--font-size-8xl);
+    margin: 0 0 var(--spacing-sm);
+    background: var(--gradient-neon-3);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+    animation: titleNeon 4s linear infinite;
+    position: relative;
+}
+
+.home .title::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-neon-3);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titleNeon 4s linear infinite;
+    filter: blur(15px);
+    opacity: 0.6;
+    z-index: -1;
+}
+
+@keyframes titleNeon {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+.home .title:hover {
+    animation: titleNeon 2s linear infinite;
+}
+
+/* Title glow effect on hover */
+.home .title:hover::after {
+    opacity: 0.8;
+    filter: blur(25px);
+}
+
+.home .subtitle {
+    font-size: var(--font-size-2xl);
+    opacity: 0.85;
+    margin-bottom: var(--spacing-lg);
+    font-weight: var(--font-weight-medium);
+}
+
+.home .button {
+    font-size: var(--font-size-xl);
+    padding: 18px 60px;
+    margin-top: var(--spacing-lg);
+}
+
+/* Home Input */
+.home-input-container {
+    margin-bottom: var(--spacing-sm);
+}
+
+.home-input {
+    width: var(--input-width);
+    padding: 14px var(--spacing-md);
+    font-size: var(--font-size-base);
+    font-family: var(--font-body);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-align: center;
+    outline: none;
+    transition: var(--transition-base);
+}
+
+.home-input::placeholder {
+    color: var(--color-text-dim);
+}
+
+.home-input:focus {
+    border-color: var(--color-primary);
+    background: var(--color-surface-hover);
+}
+
+.home-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   WALLET
+   ======================================== */
+
+.wallet {
+    text-align: center;
+    max-width: 420px;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.wallet h2 {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-accent-glow);
+    text-shadow: 0 0 20px var(--color-accent-glow), 0 0 40px var(--color-accent);
+}
+
+.wallet p {
+    font-size: var(--font-size-base);
+    opacity: 0.8;
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.6;
+}
+
+.wallet-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.wallet-icon {
+    font-size: var(--font-size-6xl);
+    margin-bottom: var(--spacing-md);
+}
+
+/* ========================================
+   LEVELS
+   ======================================== */
+
+.levels {
+    text-align: center;
+    width: 100%;
+    max-width: var(--max-width);
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.levels h2 {
+    font-size: var(--font-size-5xl);
+    margin-bottom: var(--spacing-2xl);
+    background: var(--gradient-neon-3);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titleNeon 4s linear infinite;
+    position: relative;
+}
+
+.levels h2::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-neon-3);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titleNeon 4s linear infinite;
+    filter: blur(15px);
+    opacity: 0.6;
+    z-index: -1;
+}
+
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+}
+
+/* ========================================
+   LEVEL CARD
+   ======================================== */
+
+.level-card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg) var(--spacing-md);
+    text-align: center;
+    border: 1px solid var(--color-border);
+    transition: var(--transition-slow);
+    position: relative;
+    overflow: hidden;
+}
+
+.level-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-card-border);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.level-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-xl);
+}
+
+.level-card:hover::before {
+    opacity: 1;
+}
+
+.level-card-locked {
+    opacity: 0.4;
+    filter: grayscale(50%);
+}
+
+.level-card-locked:hover {
+    transform: none;
+    border-color: var(--color-border);
+    box-shadow: none;
+}
+
+.level-number {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-accent);
+}
+
+.level-days {
+    font-size: var(--font-size-sm);
+    opacity: 0.7;
+    margin-bottom: var(--spacing-sm);
+}
+
+.level-reward {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-extrabold);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+.level-badge {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: rgba(78, 205, 196, 0.2);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    margin-top: var(--spacing-sm);
+}
+
+/* ========================================
+   SCREEN TRANSITIONS
+   ======================================== */
+
+.screen-enter {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.screen-exit {
+    animation: fadeOut 0.3s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 600px) {
+    .levels-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .home .title {
+        font-size: var(--font-size-6xl);
+    }
+    
+    .home .subtitle {
+        font-size: var(--font-size-lg);
+    }
+    
+    .wallet {
+        padding: 0 var(--spacing-md);
+    }
+    
+    .level-card {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+    
+    .home .button {
+        padding: var(--button-padding-y) var(--spacing-xl);
+    }
+}
+
+/* ========================================
+   UTILITIES
+   ======================================== */
+
+.glow {
+    text-shadow: 0 0 20px rgba(78, 205, 196, 0.5);
+}
