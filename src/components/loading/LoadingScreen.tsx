@@ -34,7 +34,7 @@ export function LoadingScreen({
     return (
         <Container>
             <div className="loading">
-                <h1 className="loading-title" data-text={APP_NAME}>{APP_NAME}</h1>
+                <h1 className="loading-title title-neon" data-text={APP_NAME}>{APP_NAME}</h1>
                 <div className="loading-bar">
                     <div 
                         className="loading-bar-fill" 
